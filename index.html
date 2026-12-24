@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark" data-quality="high">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تيلي رنت — إيجار هدايا تليجرام ويوزرات وأرقام +888</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg-primary: #0a0f1c;
+      --bg-secondary: #111827;
+      --bg-card: #151e30;
+      --bg-card-hover: #1b263d;
+      --bg-input: #0c1322;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: rgba(148, 163, 184, 0.14);
+      --cyan: #22d3ee;
+      --cyan-btn: #06b6d4;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --rose: #ef4444;
+      --header-bg: rgba(10, 15, 28, 0.9);
+    }
+
+    html[data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --bg-input: #eef2f6;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: rgba(15, 23, 42, 0.1);
+      --header-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    html[data-quality="high"] .glass { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    html[data-quality="high"] .gift-card { transition: transform 0.2s ease, border-color 0.2s ease; }
+    html[data-quality="high"] .gift-card:hover { transform: translateY(-3px); border-color: rgba(34, 211, 238, 0.45); }
+    html[data-quality="medium"] .glass { backdrop-filter: blur(4px); }
+    html[data-quality="low"] .glass { backdrop-filter: none; background-color: var(--bg-secondary) !important; }
+    html[data-quality="low"] * { transition: none !important; animation: none !important; }
+
+    .panel { background-color: var(--bg-secondary); border: 1px solid var(--border-color); }
+    .gift-card { background-color: var(--bg-card); border: 1px solid var(--border-color); }
+    .input-box { background-color: var(--bg-input); border: 1px solid var(--border-color); color: var(--text-primary); }
+    .input-box:focus { outline: none; border-color: var(--cyan); }
+
+    .cat-pill {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+    .cat-pill.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b1020;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .rent-btn {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #04121f;
+      font-weight: 800;
+    }
+    .rent-btn:hover { filter: brightness(1.08); }
+
+    .day-chip {
+      background-color: var(--bg-input);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+    .day-chip.selected {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .modal-bg { background-color: rgba(2, 6, 23, 0.78); }
+    .text-muted { color: var(--text-secondary); }
+    .text-subtle { color: var(--text-muted); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Bar -->
+  <header class="sticky top-0 z-40 glass border-b" style="background-color: var(--header-bg); border-color: var(--border-color);">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button id="btnOpenSettings" class="w-9 h-9 rounded-xl gift-card flex items-center justify-center" title="الإعدادات" aria-label="الإعدادات">
+          <i data-lucide="settings" class="w-4 h-4 text-sky-400"></i>
+        </button>
+        <div class="leading-tight">
+          <div class="font-extrabold text-sm sm:text-base">تيلي رنت</div>
+          <div class="text-[10px] text-subtle">استئجار مقتنيات تليجرام</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btnOpenProfile" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl gift-card text-xs">
+          <span class="w-2 h-2 rounded-full" id="headerFragDot" style="background:#10b981;"></span>
+          <span id="headerUsername" dir="ltr">@user_demo</span>
+        </button>
+        <div class="flex items-center gap-1.5 px-2 py-1 rounded-xl gift-card">
+          <span class="font-extrabold text-xs sm:text-sm tabular-nums text-emerald-400" id="headerBalance">$25.00</span>
+          <button id="btnOpenTopup" class="px-2 py-1 rounded-lg text-[11px] font-bold rent-btn flex items-center gap-1">
+            <i data-lucide="plus" class="w-3 h-3"></i>
+            <span>شحن</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-3.5 pb-16">
+
+    <!-- Market / My Rentals Top Switcher (Exact parity with video 9595.mp4) -->
+    <section class="grid grid-cols-2 gap-2.5">
+      <button id="btnViewMarket" class="py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2" style="background:#0c4a6e;border:1px solid #0284c7;color:#e0f2fe;">
+        <i data-lucide="store" class="w-4 h-4"></i>
+        <span>السوق</span>
+        <span id="marketTotalBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-black/35 tabular-nums">125</span>
+      </button>
+      <button id="btnViewRentals" class="py-2.5 px-3 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 gift-card">
+        <i data-lucide="package-check" class="w-4 h-4 text-sky-400"></i>
+        <span>مقتنياتي</span>
+        <span id="myRentalsBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-sky-500/20 text-sky-300 tabular-nums">0</span>
+      </button>
+    </section>
+
+    <!-- ================= MARKET VIEW ================= -->
+    <div id="marketView" class="space-y-3.5">
+
+      <!-- 3 Primary Category Buttons (Default = هدايا) -->
+      <section class="grid grid-cols-3 gap-2" role="tablist">
+        <button class="cat-pill active py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5" data-tab="gifts">
+          <i data-lucide="gift" class="w-4 h-4"></i>
+          <span>هدايا</span>
+        </button>
+        <button class="cat-pill py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5" data-tab="usernames">
+          <i data-lucide="at-sign" class="w-4 h-4"></i>
+          <span>يوزرات</span>
+        </button>
+        <button class="cat-pill py-2.5 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5" data-tab="numbers">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          <span>+888</span>
+        </button>
+      </section>
+
+      <!-- Search + Filters Row -->
+      <section class="space-y-2">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-subtle absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="searchInput" type="text" placeholder="ابحث بالاسم أو الرقم..." class="input-box w-full pr-10 pl-3 py-2.5 rounded-xl text-xs sm:text-sm" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <select id="collectionSelect" class="input-box px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-semibold">
+            <option value="all">المجموعات (الكل)</option>
+          </select>
+          <select id="priceFilterSelect" class="input-box px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-semibold">
+            <option value="all">الفلاتر (الكل)</option>
+            <option value="low">اقتصادية (0.01$)</option>
+            <option value="mid">متوسطة (0.02$ - 0.50$)</option>
+            <option value="rare">نادرة (+0.50$)</option>
+          </select>
+          <select id="sortSelect" class="input-box px-2.5 py-2 rounded-xl text-[11px] sm:text-xs font-semibold">
+            <option value="featured">اللمسة الأخيرة (الأحدث)</option>
+            <option value="price_asc">السعر: الأقل</option>
+            <option value="price_desc">السعر: الأعلى</option>
+            <option value="days_asc">مدة منخفضة إلى عالية</option>
+            <option value="days_desc">مدة عالية إلى منخفضة</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Fee Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted px-1">
+        <div id="catalogCounter">كل الهدايا المتاحة للإيجار: 125</div>
+        <div class="flex items-center gap-2">
+          <span>رسوم الشبكة: <strong class="text-amber-400" id="stripNetworkFee">$0.08</strong></span>
+          <button id="btnSyncLive" class="underline text-sky-400 font-semibold">تحديث القائمة</button>
+        </div>
+      </div>
+
+      <!-- Cards Grid (2 cols mobile, 3 tablet, 4 desktop — matching video 9595.mp4 & 9604.jpg) -->
+      <section id="cardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3.5"></section>
+
+      <div id="emptyState" class="hidden panel rounded-2xl p-8 text-center text-xs text-muted">
+        لا توجد نتائج مطابقة للبحث.
+      </div>
+    </div>
+
+    <!-- ================= MY RENTALS VIEW (Exact parity with video 00:24–00:32) ================= -->
+    <div id="rentalsView" class="hidden space-y-3.5">
+      <!-- Sub-tabs: هداياي | يوزراتي | أرقامي -->
+      <div class="grid grid-cols-3 gap-2">
+        <button class="my-subtab py-2 rounded-xl text-xs font-bold" data-sub="gifts" style="background:#0c4a6e;color:#38bdf8;border:1px solid #0284c7;">هداياي (<span id="subCountGifts">0</span>)</button>
+        <button class="my-subtab py-2 rounded-xl text-xs font-bold gift-card" data-sub="usernames">يوزراتي (<span id="subCountUsernames">0</span>)</button>
+        <button class="my-subtab py-2 rounded-xl text-xs font-bold gift-card" data-sub="numbers">أرقامي (<span id="subCountNumbers">0</span>)</button>
+      </div>
+
+      <!-- Fragment Link Box -->
+      <div class="panel rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div class="font-bold text-sm flex items-center gap-2">
+            <i data-lucide="link-2" class="w-4 h-4 text-sky-400"></i>
+            <span>ربط تيليجرام / Fragment</span>
+          </div>
+          <span id="rentalsFragStatus" class="text-[11px] font-bold text-emerald-400">متصل</span>
+        </div>
+        <div class="text-xs text-muted leading-relaxed">
+          افتح الرابط مرة واحدة من تيليجرام واضغط Log In لإظهار الهدايا المستأجرة في حسابك الشخصي.
+        </div>
+        <div class="input-box rounded-xl px-3 py-2 text-[11px] font-mono truncate" dir="ltr" id="oauthLinkBox">
+          https://t.me/oauth?startapp=1irLk1MFdblys7tKUURqbaH
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnOpenTelegramAuth" class="py-2 rounded-xl text-xs font-bold rent-btn">فتح تيليجرام</button>
+          <button id="btnCopyOauthLink" class="py-2 rounded-xl text-xs font-bold gift-card">نسخ الرابط</button>
+        </div>
+      </div>
+
+      <!-- Active Rentals List -->
+      <div id="myRentalsList" class="space-y-3"></div>
+    </div>
+
+    <!-- Owner Note -->
+    <footer class="panel rounded-2xl p-3.5 text-[11px] text-muted leading-relaxed">
+      <strong class="text-sky-400">ملاحظة:</strong> رسوم الشبكة الثابتة هي <strong class="text-amber-400">$0.08</strong> لكل عملية استئجار. لتفعيل الخصم الفعلي وربط الحساب بالخادم المباشر، أضف رابط الخادم من داخل <strong>الإعدادات</strong>.
+    </footer>
+  </main>
+
+  <!-- ================= RENT DETAILS MODAL (Exact parity with video 00:12) ================= -->
+  <div id="rentModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-3">
+    <div class="panel rounded-2xl w-full max-w-md max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between p-3.5 border-b" style="border-color: var(--border-color);">
+        <div class="font-bold text-sm" id="modalHeaderTitle">تفاصيل الاستئجار</div>
+        <button data-close="rentModal" class="p-1.5 rounded-lg gift-card"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+
+      <div class="p-4 space-y-4">
+        <!-- 3 Pills: الموديل | الخلفية | الرمز (Exact order from video 00:12) -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="input-box rounded-xl p-2">
+            <div class="text-[10px] text-subtle">الموديل</div>
+            <div class="font-bold text-[11px] sm:text-xs truncate mt-0.5" id="mModel">—</div>
+          </div>
+          <div class="input-box rounded-xl p-2">
+            <div class="text-[10px] text-subtle">الخلفية</div>
+            <div class="font-bold text-[11px] sm:text-xs truncate mt-0.5" id="mBackdrop">—</div>
+          </div>
+          <div class="input-box rounded-xl p-2">
+            <div class="text-[10px] text-subtle">الرمز / الرقم</div>
+            <div class="font-bold text-[11px] sm:text-xs truncate mt-0.5" id="mNumber">—</div>
+          </div>
+        </div>
+
+        <!-- Artwork Preview -->
+        <div id="mPreviewBox" class="rounded-2xl p-4 flex flex-col items-center justify-center gap-2 relative overflow-hidden">
+          <img id="mArtworkImg" src="" alt="" class="w-28 h-28 object-contain rounded-xl" />
+          <div id="mArtworkFallback" class="hidden w-24 h-24 rounded-2xl flex items-center justify-center text-4xl">🎁</div>
+          <div id="mGiftName" class="font-extrabold text-sm text-white" dir="ltr"></div>
+        </div>
+
+        <!-- Choose Duration (Preset grid from video 00:12) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span>اختر مدة الإيجار</span>
+            <span class="text-[11px] text-sky-400" id="mOwnerLimit">من 1 إلى 180 يوم</span>
+          </div>
+          <div id="mDayGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+        </div>
+
+        <!-- Custom Duration Stepper (- [ 1 ] +) -->
+        <div class="space-y-1.5 text-center">
+          <div class="text-xs font-semibold text-muted">مدة مخصصة</div>
+          <div class="flex items-center justify-center gap-3">
+            <button id="btnDayMinus" class="w-10 h-10 rounded-xl gift-card font-bold text-lg">-</button>
+            <input id="mDayInput" type="number" min="1" max="180" value="1" class="input-box w-20 h-10 rounded-xl text-center font-extrabold text-base tabular-nums" />
+            <button id="btnDayPlus" class="w-10 h-10 rounded-xl gift-card font-bold text-lg">+</button>
+          </div>
+          <div class="text-[11px] text-subtle" id="mDayHint">المدة المتاحة من 1 إلى 180 يوماً</div>
+        </div>
+
+        <!-- Big Price Summary Box (Exact style from video 00:12) -->
+        <div class="input-box rounded-2xl p-4 text-center space-y-1.5" style="border-color: rgba(245, 158, 11, 0.35);">
+          <div class="text-3xl font-extrabold tabular-nums text-white" id="mTotalBig" style="color: var(--text-primary);">$0.10</div>
+          <div class="text-[11px] text-muted leading-relaxed" id="mFeeBreakdownText">
+            سعر الإيجار $0.01 + رسوم الشبكة $0.08 • تُخصم من رصيدك مباشرة
+          </div>
+        </div>
+
+        <button id="btnConfirmRent" class="w-full py-3.5 rounded-xl font-extrabold text-sm rent-btn">
+          تأكيد واستئجار لحسابك
+        </button>
+
+        <!-- How it works accordion -->
+        <details class="input-box rounded-xl p-3 text-xs">
+          <summary class="font-bold cursor-pointer text-muted">كيف يعمل إيجار الهدايا؟</summary>
+          <p class="mt-2 text-subtle leading-relaxed">
+            عند التأكيد يُخصم سعر الإيجار + رسوم الشبكة ($0.08) من رصيدك. تنتقل الهدية مباشرة إلى تبويب <strong>مقتنياتي</strong>، حيث يمكنك ربط تيليجرام وإظهارها على ملفك الشخصي طوال مدة الإيجار.
+          </p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DISPLAY ON TELEGRAM MODAL (Exact parity with video 00:29) ================= -->
+  <div id="displayModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-3">
+    <div class="panel rounded-2xl w-full max-w-sm shadow-2xl">
+      <div class="flex items-center justify-between p-4 border-b" style="border-color: var(--border-color);">
+        <div class="font-bold text-sm" id="displayModalTitle">مكان العرض</div>
+        <button data-close="displayModal" class="p-1.5 rounded-lg gift-card"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-4 space-y-3.5 text-xs">
+        <div class="input-box rounded-xl p-3 flex items-center justify-between">
+          <div>
+            <div class="font-bold">حساب شخصي</div>
+            <div class="text-subtle" dir="ltr" id="displayTargetUser">@user_demo</div>
+          </div>
+          <span class="px-2 py-1 rounded-lg text-[10px] font-bold bg-sky-500/20 text-sky-400">المكان الحالي</span>
+        </div>
+        <div class="text-muted leading-relaxed">
+          العرض عبر ربط تيليجرام يضع الهدية على الحساب الشخصي مباشرة. لا تضغط على زر <strong>"Link Wallet to Account"</strong> في ملفك الشخصي على Fragment حتى تظل الهدية قابلة للتبديل حتى انتهاء فترة الإيجار.
+        </div>
+        <button id="btnConfirmDisplay" class="w-full py-3 rounded-xl font-extrabold text-sm rent-btn">عرض هنا</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOP-UP MODAL ================= -->
+  <div id="topupModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-3">
+    <div class="panel rounded-2xl w-full max-w-sm shadow-2xl">
+      <div class="flex items-center justify-between p-4 border-b" style="border-color: var(--border-color);">
+        <div class="font-bold text-sm">شحن الرصيد</div>
+        <button data-close="topupModal" class="p-1.5 rounded-lg gift-card"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-4 space-y-3.5">
+        <div class="grid grid-cols-4 gap-2">
+          <button class="topup-amt gift-card py-2 rounded-xl text-xs font-bold" data-amt="5">5$</button>
+          <button class="topup-amt gift-card py-2 rounded-xl text-xs font-bold" data-amt="10">10$</button>
+          <button class="topup-amt gift-card py-2 rounded-xl text-xs font-bold" data-amt="25">25$</button>
+          <button class="topup-amt gift-card py-2 rounded-xl text-xs font-bold" data-amt="50">50$</button>
+        </div>
+        <input id="topupInput" type="number" min="1" step="0.5" value="10" class="input-box w-full px-3 py-2.5 rounded-xl text-sm font-bold tabular-nums" />
+        <button id="btnDoTopup" class="w-full py-2.5 rounded-xl font-extrabold text-sm rent-btn">إضافة إلى رصيدي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS MODAL ================= -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-3">
+    <div class="panel rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between p-4 border-b" style="border-color: var(--border-color);">
+        <div class="font-bold text-sm">الإعدادات</div>
+        <button data-close="settingsModal" class="p-1.5 rounded-lg gift-card"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-4 space-y-4 text-xs">
+        <div class="space-y-1.5">
+          <div class="font-bold text-muted">العملة</div>
+          <div class="grid grid-cols-4 gap-2">
+            <button data-curr="USD" class="set-curr py-2 rounded-xl font-bold gift-card">USD</button>
+            <button data-curr="TON" class="set-curr py-2 rounded-xl font-bold gift-card">TON</button>
+            <button data-curr="EUR" class="set-curr py-2 rounded-xl font-bold gift-card">EUR</button>
+            <button data-curr="DZD" class="set-curr py-2 rounded-xl font-bold gift-card">د.ج</button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-bold text-muted">الإضاءة</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button data-th="dark" class="set-theme py-2 rounded-xl font-bold gift-card">داكن</button>
+            <button data-th="light" class="set-theme py-2 rounded-xl font-bold gift-card">فاتح</button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-bold text-muted">جودة العرض</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-q="low" class="set-qual py-2 rounded-xl font-bold gift-card">منخفضة</button>
+            <button data-q="medium" class="set-qual py-2 rounded-xl font-bold gift-card">متوسطة</button>
+            <button data-q="high" class="set-qual py-2 rounded-xl font-bold gift-card">عالية</button>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-bold text-muted">رابط الخادم الخلفي (اختياري)</div>
+          <input id="backendInput" type="url" dir="ltr" placeholder="https://api.yoursite.com" class="input-box w-full px-3 py-2 rounded-xl text-xs" />
+        </div>
+        <button id="btnSaveSettings" class="w-full py-2.5 rounded-xl font-extrabold text-sm rent-btn">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROFILE MODAL ================= -->
+  <div id="profileModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-3">
+    <div class="panel rounded-2xl w-full max-w-sm shadow-2xl">
+      <div class="flex items-center justify-between p-4 border-b" style="border-color: var(--border-color);">
+        <div class="font-bold text-sm">الحساب وربط Fragment</div>
+        <button data-close="profileModal" class="p-1.5 rounded-lg gift-card"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <input id="usernameInput" type="text" dir="ltr" class="input-box w-full px-3 py-2.5 rounded-xl text-sm" placeholder="@username" />
+        <button id="btnToggleFrag" class="w-full py-2.5 rounded-xl font-bold gift-card">تبديل حالة جلسة Fragment</button>
+        <button id="btnSaveProfile" class="w-full py-2.5 rounded-xl font-extrabold text-sm rent-btn">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FRAGMENT LINK & OAUTH MODALS (Exact video 00:14–00:22) ================= -->
+  <div id="oauthModal" class="hidden fixed inset-0 z-50 modal-bg flex items-center justify-center p-3">
+    <div class="panel rounded-2xl w-full max-w-sm shadow-2xl">
+      <div class="flex items-center justify-between p-4 border-b" style="border-color: var(--border-color);">
+        <div class="font-bold text-sm">اربط تيليجرام</div>
+        <button data-close="oauthModal" class="p-1.5 rounded-lg gift-card"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <div class="text-muted leading-relaxed">
+          افتح الرابط مرة واحدة من تيليجرام واضغط <strong>تسجيل الدخول</strong> فوراً. إذا كُتب أن الرابط انتهى، سيظهر هنا رابط جديد.
+        </div>
+        <div class="input-box rounded-xl px-3 py-2 text-[11px] font-mono break-all" dir="ltr" id="modalOauthUrl">
+          https://t.me/oauth?startapp=1irLk1MFdblys7tKUURqbaH
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-subtle">
+          <span>يتجدد الرابط خلال</span>
+          <span class="font-bold text-sky-400 tabular-nums" id="oauthExpiryTimer">15:00</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnOpenFragLoginStep" class="py-2.5 rounded-xl font-extrabold text-xs rent-btn">فتح تيليجرام</button>
+          <button id="btnCopyModalOauth" class="py-2.5 rounded-xl font-bold text-xs gift-card">نسخ الرابط</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fragLoginModal" class="hidden fixed inset-0 z-[55] modal-bg flex items-center justify-center p-3">
+    <div class="panel rounded-2xl w-full max-w-sm shadow-2xl overflow-hidden">
+      <div class="p-5 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-white text-2xl font-black" style="background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid rgba(56,189,248,0.4);">◆</div>
+        <div class="font-extrabold text-base">تسجيل الدخول إلى fragment.com</div>
+        <div class="text-xs text-muted">سيحصل هذا التطبيق على اسمك واسم المستخدم وصورة الملف الشخصي لربط الهدية بحسابك.</div>
+        <label class="input-box rounded-xl px-3 py-2.5 flex items-center justify-between text-xs cursor-pointer">
+          <span>السماح بالرسائل</span>
+          <input id="fragAllowMsg" type="checkbox" checked class="w-4 h-4 accent-emerald-500" />
+        </label>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button data-close="fragLoginModal" class="py-2.5 rounded-xl font-bold text-xs gift-card">إلغاء</button>
+          <button id="btnConfirmFragLogin" class="py-2.5 rounded-xl font-extrabold text-xs rent-btn">تسجيل الدخول</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-80 z-[60] pointer-events-none space-y-2"></div>
+
+  <script>
+    const CONFIG = {
+      BOT_FEE: 0.01,
+      NETWORK_FEE: 0.08,
+      CURRENCIES: {
+        USD: { rate: 1, sym: "$", dec: 2, suffix: false },
+        TON: { rate: 1 / 0.73, sym: " TON", dec: 2, suffix: true },
+        EUR: { rate: 0.92, sym: "€", dec: 2, suffix: false },
+        DZD: { rate: 135, sym: " د.ج", dec: 0, suffix: true }
+      }
+    };
+
+    // Helper for real Fragment NFT gift image URL (confirmed from tg-market.store/ar/api-docs)
+    function toFragmentSlug(name) {
+      return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+    }
+
+    // Real listings from user's video (9595.mp4), screenshot (9604.jpg), and Marketapp.org/rent/
+    const RAW_GIFTS = [
+      // Highlighted exact gifts from the user's video & screenshot
+      { name: "Ice Cream", slug: "icecream", number: 259598, model: "Strawberry", backdrop: "Strawberry", symbol: "Star", daily: 0.05, min: 1, max: 180, discount: "-50%", emoji: "🍦", bg1: "#ec4899", bg2: "#500724" },
+      { name: "Vice Cream", slug: "vicecream", number: 359307, model: "Cherry On Top", backdrop: "Rifle Green", symbol: "Griffon", daily: 0.05, min: 1, max: 180, discount: "-50%", emoji: "🍨", bg1: "#047857", bg2: "#022c22" },
+      // Real Marketapp.org/rent/ collections & items
+      { name: "Plush Pepes", slug: "plushpepe", number: 1759, model: "Classic", backdrop: "Onyx Black", symbol: "Frog", daily: 3.19, min: 1, max: 180, emoji: "🐸", bg1: "#065f46", bg2: "#022c22" },
+      { name: "Resistance Dogs", slug: "resistancedog", number: 4465, model: "Hoodie", backdrop: "Onyx Black", symbol: "Dog", daily: 4.89, min: 1, max: 30, emoji: "🐶", bg1: "#1e293b", bg2: "#020617" },
+      { name: "Scared Cats", slug: "scaredcat", number: 16924, model: "NFT", backdrop: "Cobalt", symbol: "Cat", daily: 0.19, min: 1, max: 34, emoji: "🐱", bg1: "#1e40af", bg2: "#0f172a" },
+      { name: "Precious Peaches", slug: "preciouspeach", number: 85, model: "NFT", backdrop: "Coral", symbol: "Peach", daily: 2.88, min: 1, max: 30, emoji: "🍑", bg1: "#c2410c", bg2: "#431407" },
+      { name: "Rare Birds", slug: "rarebird", number: 7946, model: "NFT", backdrop: "Gold", symbol: "Wing", daily: 1.49, min: 1, max: 30, emoji: "🦜", bg1: "#a16207", bg2: "#422006" },
+      { name: "Algorithm Cups", slug: "algorithmcup", number: 170, model: "NFT", backdrop: "Sapphire", symbol: "Trophy", daily: 0.99, min: 1, max: 180, emoji: "🏆", bg1: "#1d4ed8", bg2: "#172554" },
+      { name: "Intelligence Cups", slug: "intelligencecup", number: 153, model: "NFT", backdrop: "Indigo", symbol: "Cup", daily: 0.80, min: 1, max: 180, emoji: "🏅", bg1: "#3730a3", bg2: "#1e1b4b" },
+      { name: "Fresh Socks", slug: "freshsocks", number: 11094, model: "NFT", backdrop: "Mint", symbol: "Bolt", daily: 0.59, min: 1, max: 34, emoji: "🧦", bg1: "#047857", bg2: "#064e3b" },
+      { name: "Heart Lockets", slug: "heartlocket", number: 1951, model: "NFT", backdrop: "Ruby", symbol: "Heart", daily: 0.40, min: 1, max: 180, emoji: "💖", bg1: "#9f1239", bg2: "#4c0519" },
+      { name: "Khabib's Papakhas", slug: "khabibspapakha", number: 4519, model: "NFT", backdrop: "Bronze", symbol: "Peak", daily: 0.34, min: 1, max: 34, emoji: "🧢", bg1: "#78350f", bg2: "#291505" },
+      { name: "Durov's Caps", slug: "durovscap", number: 4710, model: "NFT", backdrop: "Navy", symbol: "Plane", daily: 0.23, min: 1, max: 180, emoji: "🎩", bg1: "#1e3a8a", bg2: "#0f172a" },
+      { name: "Neko Helmets", slug: "nekohelmet", number: 14423, model: "NFT", backdrop: "Rose", symbol: "Visor", daily: 0.16, min: 1, max: 30, emoji: "🪖", bg1: "#be185d", bg2: "#500724" },
+      { name: "Hoarse Horses", slug: "hoarsehorse", number: 113, model: "NFT", backdrop: "Chrome", symbol: "Horse", daily: 0.15, min: 1, max: 100, emoji: "🐴", bg1: "#334155", bg2: "#0f172a" },
+      { name: "Swag Bags", slug: "swagbag", number: 3426, model: "NFT", backdrop: "Jade", symbol: "Bag", daily: 0.15, min: 1, max: 180, emoji: "💰", bg1: "#15803d", bg2: "#052e16" },
+      { name: "Voodoo Dolls", slug: "voodoodoll", number: 12615, model: "NFT", backdrop: "Violet", symbol: "Pin", daily: 0.10, min: 1, max: 34, emoji: "🪆", bg1: "#581c87", bg2: "#1f0937" },
+      { name: "Toy Bears", slug: "toybear", number: 49732, model: "NFT", backdrop: "Cocoa", symbol: "Bear", daily: 0.10, min: 1, max: 34, emoji: "🧸", bg1: "#92400e", bg2: "#3b1704" },
+      { name: "Input Keys", slug: "inputkey", number: 37906, model: "NFT", backdrop: "Graphite", symbol: "Key", daily: 0.10, min: 1, max: 30, emoji: "⌨️", bg1: "#334155", bg2: "#0f172a" },
+      { name: "Crystal Balls", slug: "crystalball", number: 13301, model: "NFT", backdrop: "Arctic", symbol: "Orb", daily: 0.10, min: 1, max: 34, emoji: "🔮", bg1: "#0369a1", bg2: "#0c4a6e" },
+      { name: "Loot Bags", slug: "lootbag", number: 14432, model: "NFT", backdrop: "Forest", symbol: "Gem", daily: 0.09, min: 1, max: 180, emoji: "🎒", bg1: "#14532d", bg2: "#052e16" },
+      { name: "Westside Signs", slug: "westsidesign", number: 11520, model: "Chrome", backdrop: "Black", symbol: "Hand", daily: 0.09, min: 1, max: 180, emoji: "🤟", bg1: "#334155", bg2: "#09090b" },
+      { name: "Durov's Glasses", slug: "durovsglasses", number: 4004, model: "NFT", backdrop: "Ocean", symbol: "Lens", daily: 0.09, min: 1, max: 180, emoji: "🕶️", bg1: "#0e7490", bg2: "#083344" },
+      { name: "Astral Shards", slug: "astralshard", number: 5713, model: "NFT", backdrop: "Cosmos", symbol: "Shard", daily: 0.08, min: 1, max: 180, emoji: "💎", bg1: "#4c1d95", bg2: "#1e1b4b" },
+      { name: "Nail Bracelets", slug: "nailbracelet", number: 4694, model: "NFT", backdrop: "Silver", symbol: "Nail", daily: 0.07, min: 1, max: 180, emoji: "🔩", bg1: "#475569", bg2: "#0f172a" },
+      { name: "Heroic Helmets", slug: "heroichelmet", number: 2764, model: "NFT", backdrop: "Gold", symbol: "Helm", daily: 0.07, min: 1, max: 180, emoji: "⚔️", bg1: "#b45309", bg2: "#451a03" },
+      { name: "Perfume Bottles", slug: "perfumebottle", number: 4445, model: "NFT", backdrop: "Plum", symbol: "Drop", daily: 0.07, min: 1, max: 180, emoji: "🧴", bg1: "#7e22ce", bg2: "#311042" },
+      { name: "Star Notepads", slug: "starnotepad", number: 39929, model: "NFT", backdrop: "Indigo", symbol: "Note", daily: 0.05, min: 1, max: 180, emoji: "📓", bg1: "#3730a3", bg2: "#1e1b4b" },
+      { name: "Cookie Hearts", slug: "cookieheart", number: 31538, model: "NFT", backdrop: "Caramel", symbol: "Heart", daily: 0.05, min: 1, max: 34, emoji: "🥠", bg1: "#b45309", bg2: "#3f1d0b" },
+      { name: "Low Riders", slug: "lowrider", number: 23545, model: "NFT", backdrop: "Teal", symbol: "Car", daily: 0.05, min: 1, max: 180, emoji: "🚗", bg1: "#0f766e", bg2: "#134e4a" },
+      { name: "Mighty Arms", slug: "mightyarm", number: 3834, model: "NFT", backdrop: "Amber", symbol: "Flex", daily: 0.05, min: 1, max: 180, emoji: "💪", bg1: "#9a3412", bg2: "#431407" },
+      { name: "Swiss Watches", slug: "swisswatch", number: 26125, model: "NFT", backdrop: "Royal", symbol: "Clock", daily: 0.04, min: 1, max: 180, emoji: "⌚", bg1: "#1e3a8a", bg2: "#0f172a" },
+      { name: "Vintage Cigars", slug: "vintagecigar", number: 8578, model: "NFT", backdrop: "Espresso", symbol: "Smoke", daily: 0.04, min: 1, max: 180, emoji: "🚬", bg1: "#78350f", bg2: "#291505" },
+      { name: "Jester Hats", slug: "jesterhat", number: 102624, model: "NFT", backdrop: "Crimson", symbol: "Bell", daily: 0.04, min: 1, max: 134, emoji: "🃏", bg1: "#9f1239", bg2: "#4c0519" },
+      { name: "Homemade Cakes", slug: "homemadecake", number: 133683, model: "NFT", backdrop: "Rose", symbol: "Cake", daily: 0.04, min: 1, max: 34, emoji: "🎂", bg1: "#9d174d", bg2: "#3b0764" },
+      { name: "Mini Oscars", slug: "minioscar", number: 4897, model: "NFT", backdrop: "Gold", symbol: "Star", daily: 0.04, min: 1, max: 180, emoji: "🏆", bg1: "#a16207", bg2: "#422006" },
+      { name: "Signet Rings", slug: "signetring", number: 17006, model: "Gold Seal", backdrop: "Onyx Black", symbol: "Ring", daily: 0.03, min: 1, max: 180, emoji: "💍", bg1: "#1e293b", bg2: "#020617" },
+      { name: "Kissed Frogs", slug: "kissedfrog", number: 14092, model: "NFT", backdrop: "Emerald", symbol: "Kiss", daily: 0.03, min: 1, max: 180, emoji: "🐸", bg1: "#065f46", bg2: "#022c22" },
+      { name: "Ion Gems", slug: "iongem", number: 4537, model: "NFT", backdrop: "Cyan", symbol: "Gem", daily: 0.03, min: 1, max: 180, emoji: "💠", bg1: "#0e7490", bg2: "#083344" },
+      { name: "Bonded Rings", slug: "bondedring", number: 1228, model: "NFT", backdrop: "Cobalt", symbol: "Link", daily: 0.03, min: 1, max: 180, emoji: "🔗", bg1: "#1d4ed8", bg2: "#172554" },
+      { name: "Sharp Tongues", slug: "sharptongue", number: 8150, model: "NFT", backdrop: "Magenta", symbol: "Lip", daily: 0.03, min: 1, max: 180, emoji: "👅", bg1: "#a21caf", bg2: "#4a044e" },
+      { name: "Gem Signets", slug: "gemsignet", number: 5106, model: "NFT", backdrop: "Sapphire", symbol: "Gem", daily: 0.03, min: 1, max: 180, emoji: "💎", bg1: "#1e40af", bg2: "#0f172a" },
+      { name: "Pool Floats", slug: "poolfloat", number: 46156, model: "NFT", backdrop: "Aqua", symbol: "Wave", daily: 0.03, min: 1, max: 180, emoji: "🛟", bg1: "#0284c7", bg2: "#082f49" },
+      { name: "Myth Masks", slug: "mythmask", number: 26103, model: "NFT", backdrop: "Violet", symbol: "Mask", daily: 0.02, min: 1, max: 180, emoji: "🎭", bg1: "#6d28d9", bg2: "#1e1b4b" },
+      { name: "Snoop Cigars", slug: "snoopcigar", number: 117696, model: "NFT", backdrop: "Bronze", symbol: "Leaf", daily: 0.02, min: 1, max: 180, emoji: "🌿", bg1: "#14532d", bg2: "#052e16" },
+      { name: "Diamond Rings", slug: "diamondring", number: 32280, model: "NFT", backdrop: "Ice", symbol: "Diamond", daily: 0.02, min: 1, max: 180, emoji: "💍", bg1: "#0369a1", bg2: "#0f172a" },
+      { name: "Santa Hats", slug: "santahat", number: 72351, model: "NFT", backdrop: "Red", symbol: "Snow", daily: 0.02, min: 1, max: 180, emoji: "🎅", bg1: "#b91c1c", bg2: "#450a0a" },
+      { name: "Eternal Roses", slug: "eternalrose", number: 32200, model: "NFT", backdrop: "Rose", symbol: "Rose", daily: 0.02, min: 1, max: 180, emoji: "🌹", bg1: "#be123c", bg2: "#4c0519" },
+      { name: "Artisan Bricks", slug: "artisanbrick", number: 727, model: "NFT", backdrop: "Clay", symbol: "Brick", daily: 0.02, min: 3, max: 179, emoji: "🧱", bg1: "#9a3412", bg2: "#431407" },
+      { name: "Electric Skulls", slug: "electricskull", number: 7081, model: "NFT", backdrop: "Neon", symbol: "Skull", daily: 0.02, min: 1, max: 180, emoji: "💀", bg1: "#4c1d95", bg2: "#09090b" },
+      { name: "Magic Potions", slug: "magicpotion", number: 4782, model: "NFT", backdrop: "Berry", symbol: "Flask", daily: 0.02, min: 1, max: 180, emoji: "🧪", bg1: "#7e22ce", bg2: "#311042" },
+      { name: "Flying Brooms", slug: "flyingbroom", number: 8174, model: "NFT", backdrop: "Teal", symbol: "Wind", daily: 0.02, min: 1, max: 34, emoji: "🧹", bg1: "#0e7490", bg2: "#083344" },
+      { name: "Liberty Figures", slug: "libertyfigure", number: 161636, model: "NFT", backdrop: "Jade", symbol: "Torch", daily: 0.01, min: 1, max: 150, emoji: "🗽", bg1: "#0f766e", bg2: "#134e4a" },
+      { name: "Snoop Doggs", slug: "snoopdogg", number: 298037, model: "NFT", backdrop: "Forest", symbol: "Crown", daily: 0.01, min: 1, max: 180, emoji: "🐕", bg1: "#065f46", bg2: "#022c22" },
+      { name: "Chill Flames", slug: "chillflame", number: 247571, model: "NFT", backdrop: "Amber", symbol: "Flame", daily: 0.01, min: 1, max: 180, emoji: "🔥", bg1: "#b45309", bg2: "#451a03" },
+      { name: "Sky Stilettos", slug: "skystilettos", number: 49076, model: "NFT", backdrop: "Sky", symbol: "Heel", daily: 0.01, min: 1, max: 180, emoji: "👠", bg1: "#0284c7", bg2: "#082f49" },
+      { name: "UFC Strikes", slug: "ufcstrike", number: 58921, model: "NFT", backdrop: "Slate", symbol: "Glove", daily: 0.01, min: 1, max: 180, emoji: "🥊", bg1: "#991b1b", bg2: "#0f172a" },
+      { name: "Lol Pops", slug: "lolpop", number: 166836, model: "NFT", backdrop: "Berry", symbol: "Swirl", daily: 0.01, min: 1, max: 180, emoji: "🍭", bg1: "#db2777", bg2: "#500724" },
+      { name: "Jolly Chimps", slug: "jollychimp", number: 31439, model: "NFT", backdrop: "Cocoa", symbol: "Chimp", daily: 0.01, min: 1, max: 180, emoji: "🐵", bg1: "#78350f", bg2: "#291505" },
+      { name: "Mood Packs", slug: "moodpack", number: 81789, model: "NFT", backdrop: "Indigo", symbol: "Mood", daily: 0.01, min: 1, max: 180, emoji: "😎", bg1: "#3730a3", bg2: "#1e1b4b" },
+      { name: "Instant Ramens", slug: "instantramen", number: 76140, model: "NFT", backdrop: "Sunset", symbol: "Bowl", daily: 0.01, min: 1, max: 180, emoji: "🍜", bg1: "#c2410c", bg2: "#451a03" },
+      { name: "Xmas Stockings", slug: "xmasstocking", number: 36762, model: "NFT", backdrop: "Pine", symbol: "Gift", daily: 0.01, min: 1, max: 180, emoji: "🧦", bg1: "#b91c1c", bg2: "#14532d" },
+      { name: "Spring Baskets", slug: "springbasket", number: 187354, model: "NFT", backdrop: "Meadow", symbol: "Bloom", daily: 0.01, min: 1, max: 180, emoji: "🧺", bg1: "#15803d", bg2: "#052e16" },
+      { name: "Mirage Lamps", slug: "miragelamp", number: 46888, model: "NFT", backdrop: "Dusk", symbol: "Lamp", daily: 0.01, min: 1, max: 180, emoji: "🪔", bg1: "#6d28d9", bg2: "#1e1b4b" },
+      { name: "Clover Pins", slug: "cloverpin", number: 72247, model: "NFT", backdrop: "Shamrock", symbol: "Leaf", daily: 0.01, min: 1, max: 180, emoji: "🍀", bg1: "#047857", bg2: "#022c22" },
+      { name: "Fine Pens", slug: "finepen", number: 7211, model: "NFT", backdrop: "Ink", symbol: "Nib", daily: 0.01, min: 1, max: 180, emoji: "🖊️", bg1: "#1e3a8a", bg2: "#0f172a" },
+      { name: "Victory Medals", slug: "victorymedal", number: 80723, model: "NFT", backdrop: "Gold", symbol: "Medal", daily: 0.01, min: 2, max: 180, emoji: "🥇", bg1: "#a16207", bg2: "#422006" },
+      { name: "Lucky Lockets", slug: "luckylocket", number: 657, model: "NFT", backdrop: "Jade", symbol: "Key", daily: 0.01, min: 1, max: 30, emoji: "🔐", bg1: "#0f766e", bg2: "#042f2e" },
+      { name: "Lunar Snakes", slug: "lunarsnake", number: 353, model: "NFT", backdrop: "Crimson", symbol: "Snake", daily: 0.01, min: 1, max: 180, emoji: "🐍", bg1: "#9f1239", bg2: "#4c0519" },
+      { name: "Evil Eyes", slug: "evileye", number: 74949, model: "NFT", backdrop: "Cobalt", symbol: "Eye", daily: 0.01, min: 1, max: 180, emoji: "🧿", bg1: "#1d4ed8", bg2: "#0f172a" },
+      { name: "Sakura Flowers", slug: "sakuraflower", number: 2858, model: "NFT", backdrop: "Blossom", symbol: "Petal", daily: 0.01, min: 1, max: 180, emoji: "🌸", bg1: "#be185d", bg2: "#500724" },
+      { name: "Light Swords", slug: "lightsword", number: 70003, model: "NFT", backdrop: "Laser", symbol: "Blade", daily: 0.01, min: 1, max: 34, emoji: "🗡️", bg1: "#0284c7", bg2: "#09090b" },
+      { name: "Candy Canes", slug: "candycane", number: 155898, model: "NFT", backdrop: "Mint", symbol: "Candy", daily: 0.01, min: 1, max: 180, emoji: "🍬", bg1: "#dc2626", bg2: "#450a0a" },
+      { name: "Happy Brownies", slug: "happybrownie", number: 147990, model: "NFT", backdrop: "Choco", symbol: "Cake", daily: 0.01, min: 1, max: 180, emoji: "🍫", bg1: "#78350f", bg2: "#291505" },
+      { name: "Timeless Books", slug: "timelessbook", number: 45600, model: "NFT", backdrop: "Navy", symbol: "Book", daily: 0.01, min: 1, max: 180, emoji: "📖", bg1: "#1e3a8a", bg2: "#0f172a" },
+      { name: "Easter Eggs", slug: "easteregg", number: 82704, model: "NFT", backdrop: "Pastel", symbol: "Egg", daily: 0.01, min: 1, max: 34, emoji: "🥚", bg1: "#7e22ce", bg2: "#1e1b4b" },
+      { name: "Stellar Rockets", slug: "stellarrocket", number: 138812, model: "NFT", backdrop: "Space", symbol: "Orbit", daily: 0.01, min: 1, max: 180, emoji: "🚀", bg1: "#1e40af", bg2: "#020617" },
+      { name: "Whip Cupcakes", slug: "whipcupcake", number: 286674, model: "NFT", backdrop: "Cream", symbol: "Cherry", daily: 0.01, min: 1, max: 180, emoji: "🧁", bg1: "#db2777", bg2: "#3b0764" },
+      { name: "Party Sparklers", slug: "partysparkler", number: 144213, model: "NFT", backdrop: "Gold", symbol: "Spark", daily: 0.01, min: 1, max: 180, emoji: "✨", bg1: "#b45309", bg2: "#1e1b4b" },
+      { name: "Lush Bouquets", slug: "lushbouquet", number: 113521, model: "NFT", backdrop: "Garden", symbol: "Leaf", daily: 0.01, min: 1, max: 180, emoji: "💐", bg1: "#047857", bg2: "#064e3b" },
+      { name: "Desk Calendars", slug: "deskcalendar", number: 105550, model: "NFT", backdrop: "Slate", symbol: "Day", daily: 0.01, min: 1, max: 30, emoji: "📅", bg1: "#334155", bg2: "#0f172a" },
+      { name: "Pet Snakes", slug: "petsnake", number: 125961, model: "NFT", backdrop: "Emerald", symbol: "Coil", daily: 0.01, min: 1, max: 180, emoji: "🐍", bg1: "#065f46", bg2: "#022c22" },
+      { name: "Jelly Bunnies", slug: "jellybunny", number: 109329, model: "NFT", backdrop: "Pink", symbol: "Bunny", daily: 0.01, min: 1, max: 180, emoji: "🐰", bg1: "#be185d", bg2: "#500724" },
+      { name: "Skull Flowers", slug: "skullflower", number: 10177, model: "NFT", backdrop: "Dark", symbol: "Petal", daily: 0.01, min: 1, max: 34, emoji: "💀", bg1: "#4c1d95", bg2: "#09090b" },
+      { name: "Love Potions", slug: "lovepotion", number: 29172, model: "NFT", backdrop: "Ruby", symbol: "Heart", daily: 0.01, min: 1, max: 180, emoji: "🧪", bg1: "#9f1239", bg2: "#4c0519" },
+      { name: "Witch Hats", slug: "witchhat", number: 40830, model: "NFT", backdrop: "Plum", symbol: "Moon", daily: 0.01, min: 1, max: 180, emoji: "🧙", bg1: "#581c87", bg2: "#1e1b4b" },
+      { name: "Moon Pendants", slug: "moonpendant", number: 13730, model: "NFT", backdrop: "Night", symbol: "Moon", daily: 0.01, min: 1, max: 180, emoji: "🌙", bg1: "#1e3a8a", bg2: "#020617" },
+      { name: "Snake Boxes", slug: "snakebox", number: 89720, model: "NFT", backdrop: "Jade", symbol: "Box", daily: 0.01, min: 1, max: 180, emoji: "📦", bg1: "#15803d", bg2: "#052e16" },
+      { name: "Trapped Hearts", slug: "trappedheart", number: 25067, model: "NFT", backdrop: "Rose", symbol: "Heart", daily: 0.01, min: 1, max: 180, emoji: "❤️", bg1: "#9f1239", bg2: "#4c0519" },
+      { name: "Sleigh Bells", slug: "sleighbell", number: 23204, model: "NFT", backdrop: "Gold", symbol: "Bell", daily: 0.01, min: 1, max: 180, emoji: "🔔", bg1: "#b45309", bg2: "#451a03" },
+      { name: "Mousse Cakes", slug: "moussecake", number: 182775, model: "NFT", backdrop: "Cocoa", symbol: "Cake", daily: 0.01, min: 1, max: 180, emoji: "🍰", bg1: "#92400e", bg2: "#3b1704" },
+      { name: "Record Players", slug: "recordplayer", number: 35603, model: "NFT", backdrop: "Vinyl", symbol: "Note", daily: 0.01, min: 1, max: 180, emoji: "🎵", bg1: "#334155", bg2: "#09090b" },
+      { name: "Eternal Candles", slug: "eternalcandle", number: 17402, model: "NFT", backdrop: "Flame", symbol: "Fire", daily: 0.01, min: 1, max: 34, emoji: "🕯️", bg1: "#c2410c", bg2: "#431407" },
+      { name: "Surge Boards", slug: "surgeboard", number: 9117, model: "NFT", backdrop: "Ocean", symbol: "Wave", daily: 0.01, min: 1, max: 180, emoji: "🏄", bg1: "#0284c7", bg2: "#082f49" },
+      { name: "Ionic Dryers", slug: "ionicdryer", number: 8208, model: "NFT", backdrop: "Steel", symbol: "Air", daily: 0.01, min: 1, max: 180, emoji: "💨", bg1: "#475569", bg2: "#0f172a" },
+      { name: "Top Hats", slug: "tophat", number: 940, model: "Classic", backdrop: "Black", symbol: "Hat", daily: 0.01, min: 1, max: 180, emoji: "🎩", bg1: "#1e293b", bg2: "#020617" },
+      { name: "Spy Agarics", slug: "spyagaric", number: 86959, model: "NFT", backdrop: "Forest", symbol: "Shroom", daily: 0.01, min: 1, max: 180, emoji: "🍄", bg1: "#991b1b", bg2: "#052e16" },
+      { name: "Big Years", slug: "bigyear", number: 9792, model: "NFT", backdrop: "Cyan", symbol: "Star", daily: 0.01, min: 1, max: 180, emoji: "🎉", bg1: "#0e7490", bg2: "#083344" },
+      { name: "Money Pots", slug: "moneypot", number: 66616, model: "NFT", backdrop: "Gold", symbol: "Coin", daily: 0.01, min: 2, max: 34, emoji: "🪙", bg1: "#a16207", bg2: "#422006" },
+      { name: "Pretty Posies", slug: "prettyposy", number: 24328, model: "NFT", backdrop: "Blossom", symbol: "Flower", daily: 0.01, min: 1, max: 180, emoji: "🌼", bg1: "#db2777", bg2: "#500724" },
+      { name: "Genie Lamps", slug: "genielamp", number: 6610, model: "NFT", backdrop: "Royal", symbol: "Lamp", daily: 0.01, min: 1, max: 180, emoji: "🪔", bg1: "#3730a3", bg2: "#1e1b4b" },
+      { name: "Winter Wreaths", slug: "winterwreath", number: 78675, model: "NFT", backdrop: "Pine", symbol: "Wreath", daily: 0.01, min: 1, max: 180, emoji: "🎄", bg1: "#065f46", bg2: "#022c22" },
+      { name: "Faith Amulets", slug: "faithamulet", number: 76126, model: "NFT", backdrop: "Sapphire", symbol: "Star", daily: 0.01, min: 1, max: 88, emoji: "🪬", bg1: "#1d4ed8", bg2: "#172554" },
+      { name: "Hanging Stars", slug: "hangingstar", number: 47758, model: "NFT", backdrop: "Night", symbol: "Star", daily: 0.01, min: 1, max: 180, emoji: "🌟", bg1: "#1e3a8a", bg2: "#020617" },
+      { name: "Jingle Bells", slug: "jinglebell", number: 70945, model: "NFT", backdrop: "Amber", symbol: "Bell", daily: 0.01, min: 1, max: 180, emoji: "🔔", bg1: "#b45309", bg2: "#451a03" },
+      { name: "Mad Pumpkins", slug: "madpumpkin", number: 3977, model: "NFT", backdrop: "Orange", symbol: "Pumpkin", daily: 0.01, min: 1, max: 180, emoji: "🎃", bg1: "#c2410c", bg2: "#431407" },
+      { name: "B-Day Candles", slug: "bdaycandle", number: 264585, model: "NFT", backdrop: "Pink", symbol: "Candle", daily: 0.01, min: 1, max: 180, emoji: "🕯️", bg1: "#be185d", bg2: "#3b0764" },
+      { name: "Berry Boxes", slug: "berrybox", number: 53807, model: "NFT", backdrop: "Berry", symbol: "Berry", daily: 0.01, min: 1, max: 180, emoji: "🫐", bg1: "#4c1d95", bg2: "#1e1b4b" },
+      { name: "Bow Ties", slug: "bowtie", number: 20986, model: "NFT", backdrop: "Tux", symbol: "Bow", daily: 0.01, min: 2, max: 180, emoji: "🎀", bg1: "#312e81", bg2: "#09090b" },
+      { name: "Spiced Wines", slug: "spicedwine", number: 110007, model: "NFT", backdrop: "Burgundy", symbol: "Glass", daily: 0.01, min: 1, max: 180, emoji: "🍷", bg1: "#881337", bg2: "#4c0519" },
+      { name: "Joyful Bundles", slug: "joyfulbundle", number: 86070, model: "NFT", backdrop: "Teal", symbol: "Bundle", daily: 0.01, min: 1, max: 180, emoji: "🎁", bg1: "#0f766e", bg2: "#042f2e" },
+      { name: "Valentine Boxes", slug: "valentinebox", number: 35793, model: "NFT", backdrop: "Rose", symbol: "Heart", daily: 0.01, min: 1, max: 180, emoji: "💝", bg1: "#be123c", bg2: "#4c0519" },
+      { name: "Snow Mittens", slug: "snowmitten", number: 11946, model: "NFT", backdrop: "Arctic", symbol: "Snow", daily: 0.01, min: 1, max: 34, emoji: "🧤", bg1: "#0369a1", bg2: "#0c4a6e" },
+      { name: "Tama Gadgets", slug: "tamagadget", number: 80836, model: "NFT", backdrop: "Cyber", symbol: "Pet", daily: 0.01, min: 1, max: 180, emoji: "📟", bg1: "#4f46e5", bg2: "#1e1b4b" },
+      { name: "Bunny Muffins", slug: "bunnymuffin", number: 54892, model: "NFT", backdrop: "Cream", symbol: "Muffin", daily: 0.01, min: 1, max: 180, emoji: "🧁", bg1: "#9d174d", bg2: "#3b0764" },
+      { name: "Snow Globes", slug: "snowglobe", number: 43314, model: "NFT", backdrop: "Ice", symbol: "Globe", daily: 0.01, min: 1, max: 180, emoji: "🔮", bg1: "#0284c7", bg2: "#082f49" },
+      { name: "Love Candles", slug: "lovecandle", number: 24780, model: "NFT", backdrop: "Ruby", symbol: "Flame", daily: 0.01, min: 1, max: 180, emoji: "🕯️", bg1: "#be123c", bg2: "#4c0519" },
+      { name: "Jacks-in-the-Box", slug: "jackinthebox", number: 38804, model: "NFT", backdrop: "Plum", symbol: "Box", daily: 0.01, min: 1, max: 180, emoji: "🎁", bg1: "#6d28d9", bg2: "#1e1b4b" },
+      { name: "Hex Pots", slug: "hexpot", number: 57299, model: "NFT", backdrop: "Shadow", symbol: "Pot", daily: 0.01, min: 1, max: 180, emoji: "🍯", bg1: "#581c87", bg2: "#09090b" },
+      { name: "Hypno Lollipops", slug: "hypnolollipop", number: 11363, model: "NFT", backdrop: "Neon", symbol: "Swirl", daily: 0.01, min: 1, max: 34, emoji: "🍭", bg1: "#a21caf", bg2: "#311042" },
+      { name: "Bling Binkies", slug: "blingbinky", number: 9436, model: "NFT", backdrop: "Gold", symbol: "Gem", daily: 0.01, min: 1, max: 180, emoji: "💎", bg1: "#a16207", bg2: "#422006" },
+      { name: "Holiday Drinks", slug: "holidaydrink", number: 91559, model: "NFT", backdrop: "Cinnamon", symbol: "Cup", daily: 0.01, min: 1, max: 180, emoji: "☕", bg1: "#9a3412", bg2: "#431407" }
+    ];
+
+    const GIFTS = RAW_GIFTS.map((g, i) => ({
+      id: `g-${i}`,
+      type: "gifts",
+      name: `${g.name} #${g.number}`,
+      collection: g.name,
+      slug: g.slug,
+      number: g.number,
+      model: g.model,
+      backdrop: g.backdrop,
+      symbol: g.symbol,
+      daily: g.daily,
+      min: g.min,
+      max: g.max,
+      discount: g.discount || "",
+      emoji: g.emoji,
+      bg1: g.bg1,
+      bg2: g.bg2,
+      touchRank: i,
+      img: `https://nft.fragment.com/gift/${g.slug}-${g.number}.medium.jpg`
+    }));
+
+    const USERNAMES = [
+      { id: "u-1", type: "usernames", name: "@ton_king", collection: "Telegram Usernames", number: 101, model: "NFT Username", backdrop: "Fragment", symbol: "@", daily: 0.45, min: 1, max: 60, emoji: "👑", bg1: "#0369a1", bg2: "#082f49", img: "" },
+      { id: "u-2", type: "usernames", name: "@vip_store", collection: "Telegram Usernames", number: 204, model: "NFT Username", backdrop: "Fragment", symbol: "@", daily: 0.25, min: 1, max: 90, emoji: "🛍️", bg1: "#4f46e5", bg2: "#1e1b4b", img: "" },
+      { id: "u-3", type: "usernames", name: "@arab_dev", collection: "Telegram Usernames", number: 308, model: "NFT Username", backdrop: "Fragment", symbol: "@", daily: 0.12, min: 1, max: 180, emoji: "💻", bg1: "#0284c7", bg2: "#0f172a", img: "" },
+      { id: "u-4", type: "usernames", name: "@dz_pro", collection: "Telegram Usernames", number: 412, model: "NFT Username", backdrop: "Fragment", symbol: "@", daily: 0.08, min: 1, max: 180, emoji: "⚡", bg1: "#047857", bg2: "#022c22", img: "" }
+    ];
+
+    const NUMBERS = [
+      { id: "n-1", type: "numbers", name: "+888 0142 7781", collection: "Anonymous Numbers", number: 1427781, model: "رقم مجهول", backdrop: "Fragment +888", symbol: "+888", daily: 0.22, min: 1, max: 30, emoji: "📱", bg1: "#0f172a", bg2: "#1e293b", img: "" },
+      { id: "n-2", type: "numbers", name: "+888 0888 4400", collection: "Anonymous Numbers", number: 8884400, model: "رقم متناظر", backdrop: "Fragment +888", symbol: "+888", daily: 0.95, min: 1, max: 60, emoji: "🔐", bg1: "#0e7490", bg2: "#083344", img: "" },
+      { id: "n-3", type: "numbers", name: "+888 0512 9009", collection: "Anonymous Numbers", number: 5129009, model: "نهاية مزدوجة", backdrop: "Fragment +888", symbol: "+888", daily: 0.40, min: 1, max: 90, emoji: "📞", bg1: "#3730a3", bg2: "#1e1b4b", img: "" }
+    ];
+
+    // STATE
+    const STORAGE_KEY = "telerent_v2_state";
+    const defaultState = {
+      username: "@user_demo",
+      balanceUsd: 25.0,
+      ownerWalletUsd: 150.0,
+      fragConnected: true,
+      currency: "USD",
+      theme: "dark",
+      quality: "high",
+      backendUrl: "",
+      view: "market",
+      tab: "gifts",
+      mySub: "gifts",
+      collection: "all",
+      priceFilter: "all",
+      sort: "featured",
+      search: "",
+      rentals: []
+    };
+
+    let state = (() => {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        return s ? { ...defaultState, ...s, view: "market", tab: "gifts" } : { ...defaultState };
+      } catch {
+        return { ...defaultState };
+      }
+    })();
+
+    let activeItem = null;
+    let activeDays = 1;
+    let displayTargetRentId = null;
+
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function fmt(usd) {
+      const c = CONFIG.CURRENCIES[state.currency] || CONFIG.CURRENCIES.USD;
+      const v = (Number(usd) * c.rate).toFixed(c.dec);
+      return c.suffix ? `${v}${c.sym}` : `${c.sym}${v}`;
+    }
+
+    function calcFee(item, days) {
+      const rentWithMargin = Number((item.daily * days + CONFIG.BOT_FEE).toFixed(4));
+      const net = CONFIG.NETWORK_FEE;
+      const total = Number((rentWithMargin + net).toFixed(4));
+      return { rent: rentWithMargin, bot: CONFIG.BOT_FEE, net, total };
+    }
+
+    function toast(msg, type = "info") {
+      const box = document.getElementById("toastBox");
+      const d = document.createElement("div");
+      const styles = {
+        ok: "background:#065f46;border-color:#10b981;color:#ecfdf5;",
+        err: "background:#7f1d1d;border-color:#ef4444;color:#fef2f2;",
+        warn: "background:#78350f;border-color:#f59e0b;color:#fffbeb;",
+        info: "background:#0c4a6e;border-color:#38bdf8;color:#f0f9ff;"
+      };
+      d.className = "pointer-events-auto px-3.5 py-2.5 rounded-xl border text-xs font-bold shadow-xl";
+      d.setAttribute("style", styles[type] || styles.info);
+      d.textContent = msg;
+      box.appendChild(d);
+      setTimeout(() => d.remove(), 3500);
+    }
+
+    function populateCollections() {
+      const sel = document.getElementById("collectionSelect");
+      const uniq = [...new Set(GIFTS.map(g => g.collection))].sort();
+      sel.innerHTML = `<option value="all">المجموعات (${uniq.length})</option>` +
+        uniq.map(n => `<option value="${n}">${n}</option>`).join("");
+    }
+
+    function applyPrefs() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.documentElement.setAttribute("data-quality", state.quality);
+      document.getElementById("headerUsername").textContent = state.username;
+      document.getElementById("headerBalance").textContent = fmt(state.balanceUsd);
+      document.getElementById("headerFragDot").style.background = state.fragConnected ? "#10b981" : "#f59e0b";
+      document.getElementById("stripNetworkFee").textContent = fmt(CONFIG.NETWORK_FEE);
+      document.getElementById("marketTotalBadge").textContent = String(GIFTS.length + USERNAMES.length + NUMBERS.length);
+      document.getElementById("myRentalsBadge").textContent = String(state.rentals.length);
+      document.getElementById("subCountGifts").textContent = String(state.rentals.filter(r => r.type === "gifts").length);
+      document.getElementById("subCountUsernames").textContent = String(state.rentals.filter(r => r.type === "usernames").length);
+      document.getElementById("subCountNumbers").textContent = String(state.rentals.filter(r => r.type === "numbers").length);
+      document.getElementById("rentalsFragStatus").textContent = state.fragConnected ? "متصل" : "غير متصل";
+      document.getElementById("rentalsFragStatus").className = `text-[11px] font-bold ${state.fragConnected ? "text-emerald-400" : "text-amber-400"}`;
+    }
+
+    function render() {
+      applyPrefs();
+      const isMarket = state.view === "market";
+      document.getElementById("marketView").classList.toggle("hidden", !isMarket);
+      document.getElementById("rentalsView").classList.toggle("hidden", isMarket);
+
+      document.getElementById("btnViewMarket").setAttribute("style", isMarket ? "background:#0c4a6e;border:1px solid #0284c7;color:#e0f2fe;" : "");
+      document.getElementById("btnViewMarket").classList.toggle("gift-card", !isMarket);
+      document.getElementById("btnViewRentals").setAttribute("style", !isMarket ? "background:#0c4a6e;border:1px solid #0284c7;color:#e0f2fe;" : "");
+      document.getElementById("btnViewRentals").classList.toggle("gift-card", isMarket);
+
+      if (!isMarket) {
+        renderMyRentals();
+        return;
+      }
+
+      document.querySelectorAll(".cat-pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === state.tab);
+      });
+
+      document.getElementById("collectionSelect").disabled = state.tab !== "gifts";
+
+      let list = state.tab === "gifts" ? [...GIFTS] : state.tab === "usernames" ? [...USERNAMES] : [...NUMBERS];
+      const q = state.search.trim().toLowerCase();
+      if (q) {
+        list = list.filter(i =>
+          i.name.toLowerCase().includes(q) ||
+          i.collection.toLowerCase().includes(q) ||
+          i.backdrop.toLowerCase().includes(q) ||
+          String(i.number).includes(q)
+        );
+      }
+      if (state.tab === "gifts" && state.collection !== "all") {
+        list = list.filter(i => i.collection === state.collection);
+      }
+      if (state.priceFilter === "low") list = list.filter(i => i.daily <= 0.01);
+      if (state.priceFilter === "mid") list = list.filter(i => i.daily > 0.01 && i.daily <= 0.50);
+      if (state.priceFilter === "rare") list = list.filter(i => i.daily > 0.50);
+
+      if (state.sort === "featured") list.sort((a, b) => (b.discount ? 1 : 0) - (a.discount ? 1 : 0) || (a.touchRank - b.touchRank));
+      if (state.sort === "price_asc") list.sort((a, b) => a.daily - b.daily);
+      if (state.sort === "price_desc") list.sort((a, b) => b.daily - a.daily);
+      if (state.sort === "days_asc") list.sort((a, b) => a.max - b.max);
+      if (state.sort === "days_desc") list.sort((a, b) => b.max - a.max);
+
+      document.getElementById("catalogCounter").textContent = `المتاح للإيجار: ${list.length}`;
+      const grid = document.getElementById("cardsGrid");
+      const empty = document.getElementById("emptyState");
+
+      if (!list.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      const rentedIds = new Set(state.rentals.map(r => r.itemId));
+
+      grid.innerHTML = list.map(item => {
+        const isRented = rentedIds.has(item.id);
+        return `
+          <article class="gift-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative aspect-square flex flex-col items-center justify-center p-3 overflow-hidden"
+                 style="background: radial-gradient(circle at 50% 35%, ${item.bg1}, ${item.bg2});">
+              <span class="absolute top-2 right-2 px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-black/45 text-white tabular-nums">#${item.number}</span>
+              ${item.discount ? `<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-sky-500 text-slate-950">${item.discount}</span>` : ""}
+
+              ${item.img
+                ? `<img src="${item.img}" alt="${item.name}" loading="lazy" class="w-4/5 h-4/5 object-contain rounded-xl drop-shadow-xl" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+                   <div class="hidden w-20 h-20 rounded-2xl items-center justify-center text-4xl bg-black/25">${item.emoji}</div>`
+                : `<div class="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl bg-black/25">${item.emoji}</div>`
+              }
+
+              <span class="absolute bottom-2 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-black/50 text-white/95 truncate max-w-[90%]">${item.backdrop}</span>
+            </div>
+
+            <div class="p-2.5 sm:p-3 flex flex-col gap-1.5 flex-1 justify-between">
+              <div>
+                <div class="font-extrabold text-xs sm:text-sm truncate" dir="ltr" style="text-align:right;">${item.name}</div>
+                <div class="text-[10px] text-subtle truncate">مجموعة ${item.collection}</div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] font-bold pt-1">
+                <span class="text-sky-400 tabular-nums">${fmt(item.daily)}/d</span>
+                <span class="text-muted">${item.min} - ${item.max} يوم</span>
+              </div>
+
+              <button class="open-rent-btn w-full py-2 rounded-xl text-xs font-extrabold ${isRented ? "gift-card text-emerald-400" : "rent-btn"}"
+                      data-id="${item.id}">
+                ${isRented ? "في مقتنياتي ✓" : "استئجار ✨"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".open-rent-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const all = [...GIFTS, ...USERNAMES, ...NUMBERS];
+          const item = all.find(x => x.id === btn.dataset.id);
+          if (!item) return;
+          if (rentedIds.has(item.id)) {
+            state.view = "rentals";
+            state.mySub = item.type;
+            render();
+            return;
+          }
+          openRentModal(item);
+        });
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ================= RENT MODAL (Exact video 00:12 parity) =================
+    function openRentModal(item) {
+      activeItem = item;
+      activeDays = item.min;
+
+      document.getElementById("modalHeaderTitle").textContent = item.name;
+      document.getElementById("mModel").textContent = item.backdrop;
+      document.getElementById("mBackdrop").textContent = item.model;
+      document.getElementById("mNumber").textContent = `${item.symbol} • #${item.number}`;
+      document.getElementById("mGiftName").textContent = item.name;
+      document.getElementById("mPreviewBox").style.background = `radial-gradient(circle at 50% 35%, ${item.bg1}, ${item.bg2})`;
+
+      const imgEl = document.getElementById("mArtworkImg");
+      const fbEl = document.getElementById("mArtworkFallback");
+      if (item.img) {
+        imgEl.src = item.img;
+        imgEl.classList.remove("hidden");
+        fbEl.classList.add("hidden");
+        imgEl.onerror = () => {
+          imgEl.classList.add("hidden");
+          fbEl.textContent = item.emoji;
+          fbEl.classList.remove("hidden");
+        };
+      } else {
+        imgEl.classList.add("hidden");
+        fbEl.textContent = item.emoji;
+        fbEl.classList.remove("hidden");
+      }
+
+      document.getElementById("mOwnerLimit").textContent = `من ${item.min} إلى ${item.max} يوم`;
+      document.getElementById("mDayHint").textContent = `المدة المتاحة من ${item.min} إلى ${item.max} يوماً`;
+      document.getElementById("mDayInput").min = item.min;
+      document.getElementById("mDayInput").max = item.max;
+
+      // Exact presets like video 00:12, strictly capped at owner's item.max!
+      const rawPresets = [1, 3, 7, 14, 30, item.max];
+      const presets = [...new Set(rawPresets.filter(d => d >= item.min && d <= item.max))].sort((a, b) => a - b);
+      if (!presets.includes(item.max)) presets.push(item.max);
+
+      const grid = document.getElementById("mDayGrid");
+      grid.innerHTML = presets.map(d => {
+        const f = calcFee(item, d);
+        return `
+          <button type="button" class="day-chip py-2.5 px-2 rounded-xl flex flex-col items-center gap-0.5" data-d="${d}">
+            <span class="font-extrabold text-sm">${d}</span>
+            <span class="text-[10px] opacity-80">يوم</span>
+            <span class="text-[10px] font-bold tabular-nums opacity-90">${fmt(f.total)}</span>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".day-chip").forEach(btn => {
+        btn.addEventListener("click", () => setModalDays(Number(btn.dataset.d)));
+      });
+
+      setModalDays(item.min);
+      document.getElementById("rentModal").classList.remove("hidden");
+
+      // Fetch live models.json from cdn.changes.tg when opened on the user's real site
+      if (item.type === "gifts") {
+        fetch(`https://cdn.changes.tg/gifts/models/${encodeURIComponent(item.collection)}/models.json`)
+          .then(r => r.ok ? r.json() : null)
+          .then(arr => {
+            if (Array.isArray(arr) && arr.length && activeItem && activeItem.id === item.id) {
+              const first = typeof arr[0] === "string" ? arr[0] : (arr[0].name || item.model);
+              document.getElementById("mBackdrop").textContent = first;
+            }
+          })
+          .catch(() => {});
+      }
+    }
+
+    function setModalDays(val) {
+      if (!activeItem) return;
+      activeDays = Math.max(activeItem.min, Math.min(activeItem.max, Math.floor(val) || activeItem.min));
+      document.getElementById("mDayInput").value = activeDays;
+
+      const fees = calcFee(activeItem, activeDays);
+      document.getElementById("mTotalBig").textContent = fmt(fees.total);
+      document.getElementById("mFeeBreakdownText").textContent =
+        `سعر الإيجار (${activeDays} يوم): ${fmt(fees.rent)} + رسوم الشبكة ${fmt(fees.net)} • تُخصم من رصيدك مباشرة`;
+
+      document.querySelectorAll("#mDayGrid .day-chip").forEach(b => {
+        b.classList.toggle("selected", Number(b.dataset.d) === activeDays);
+      });
+
+      const ok = state.balanceUsd >= fees.total;
+      const btn = document.getElementById("btnConfirmRent");
+      btn.disabled = !ok;
+      btn.textContent = ok ? "تأكيد واستئجار لحسابك" : "الرصيد غير كافٍ — اشحن رصيدك";
+    }
+
+    async function doRent() {
+      if (!activeItem) return;
+      const item = activeItem;
+      const fees = calcFee(item, activeDays);
+      if (state.balanceUsd < fees.total) return toast("رصيدك غير كافٍ.", "err");
+
+      if (state.backendUrl && state.backendUrl.startsWith("https://")) {
+        try {
+          await fetch(`${state.backendUrl.replace(/\/$/, "")}/api/rent`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ item, days: activeDays, fees, username: state.username })
+          });
+        } catch {
+          toast("تعذر الاتصال بالخادم — تم التنفيذ محلياً.", "warn");
+        }
+      }
+
+      state.balanceUsd = Number((state.balanceUsd - fees.total).toFixed(4));
+      state.ownerWalletUsd = Number(Math.max(0, state.ownerWalletUsd - fees.rent - fees.net).toFixed(4));
+      state.rentals.unshift({
+        rentId: "R" + Date.now(),
+        itemId: item.id,
+        name: item.name,
+        type: item.type,
+        number: item.number,
+        model: item.model,
+        backdrop: item.backdrop,
+        daily: item.daily,
+        emoji: item.emoji,
+        img: item.img,
+        bg1: item.bg1,
+        bg2: item.bg2,
+        expiresAt: Date.now() + activeDays * 86400000,
+        displayed: false
+      });
+
+      state.view = "rentals";
+      state.mySub = item.type;
+      save();
+      document.getElementById("rentModal").classList.add("hidden");
+      render();
+
+      // Send payload to Telegram Bot if running inside Telegram Mini App
+      if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.sendData === "function") {
+        try {
+          window.Telegram.WebApp.sendData(JSON.stringify({
+            action: "rent_gift",
+            itemName: item.name,
+            number: item.number,
+            type: item.type,
+            days: activeDays,
+            totalUsd: fees.total,
+            username: state.username
+          }));
+        } catch {}
+      }
+
+      // Open Telegram / Fragment linking modal automatically (matching video 00:14)
+      openOauthModal();
+      toast(`تم استئجار ${item.name} بنجاح! أكمل ربط تيليجرام لعرضها في حسابك.`, "ok");
+    }
+
+    // ================= MY RENTALS (Exact video 00:27–00:32 parity) =================
+    function formatCountdown(ms) {
+      const s = Math.max(0, Math.floor(ms / 1000));
+      const d = Math.floor(s / 86400);
+      const h = Math.floor((s % 86400) / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      return `${String(d).padStart(2, "0")} يوم ${String(h).padStart(2, "0")} ساعة ${String(m).padStart(2, "0")} دقيقة ${String(sec).padStart(2, "0")} ثانية`;
+    }
+
+    function renderMyRentals() {
+      document.querySelectorAll(".my-subtab").forEach(b => {
+        const active = b.dataset.sub === state.mySub;
+        b.setAttribute("style", active ? "background:#0c4a6e;color:#38bdf8;border:1px solid #0284c7;" : "");
+        b.classList.toggle("gift-card", !active);
+      });
+
+      const list = state.rentals.filter(r => r.type === state.mySub);
+      const box = document.getElementById("myRentalsList");
+      if (!list.length) {
+        box.innerHTML = `<div class="panel rounded-2xl p-8 text-center text-xs text-muted">لا توجد مقتنيات مستأجرة في هذا القسم حالياً.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(r => `
+        <div class="panel rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="font-extrabold text-sm" dir="ltr" style="text-align:right;">${r.name}</div>
+              <div class="text-[11px] text-subtle">ينتهي خلال: <span class="countdown-text font-bold text-sky-400 tabular-nums" data-exp="${r.expiresAt}">${formatCountdown(r.expiresAt - Date.now())}</span></div>
+            </div>
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center shrink-0 overflow-hidden" style="background:linear-gradient(135deg,${r.bg1},${r.bg2});">
+              ${r.img
+                ? `<img src="${r.img}" alt="${r.name}" class="w-12 h-12 object-contain" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><span class="hidden text-2xl">${r.emoji}</span>`
+                : `<span class="text-2xl">${r.emoji}</span>`}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button class="display-btn py-2.5 rounded-xl text-xs font-extrabold ${r.displayed ? "gift-card text-emerald-400" : "rent-btn"}" data-rid="${r.rentId}">
+              ${r.displayed ? "✓ معروضة على تيليجرام" : "عرض على تيليجرام"}
+            </button>
+            <button class="manual-btn py-2.5 rounded-xl text-xs font-bold gift-card" data-rid="${r.rentId}">قم بالتوصيل يدويا</button>
+          </div>
+
+
+        </div>
+      `).join("");
+
+      box.querySelectorAll(".display-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          displayTargetRentId = btn.dataset.rid;
+          const r = state.rentals.find(x => x.rentId === displayTargetRentId);
+          if (!r) return;
+          document.getElementById("displayModalTitle").textContent = `مكان العرض — ${r.name}`;
+          document.getElementById("displayTargetUser").textContent = state.username;
+          document.getElementById("displayModal").classList.remove("hidden");
+        });
+      });
+
+      box.querySelectorAll(".manual-btn").forEach(btn => {
+        btn.addEventListener("click", () => toast("انسخ رابط OAuth بالأعلى وافتحه داخل تيليجرام لإتمام الربط اليدوي.", "info"));
+      });
+
+
+    }
+
+    // Live countdown ticker
+    setInterval(() => {
+      document.querySelectorAll(".countdown-text").forEach(el => {
+        el.textContent = formatCountdown(Number(el.dataset.exp) - Date.now());
+      });
+    }, 1000);
+
+    // ================= LIVE SYNC FROM cdn.changes.tg =================
+    async function syncChangesTg() {
+      toast("جاري تحديث القائمة...", "info");
+      try {
+        const [nRes, bRes] = await Promise.all([
+          fetch("https://cdn.changes.tg/gifts/id-to-name.json"),
+          fetch("https://cdn.changes.tg/gifts/backdrops.json")
+        ]);
+        const bgData = bRes.ok ? await bRes.json() : [];
+        if (Array.isArray(bgData) && bgData.length) {
+          GIFTS.forEach((g, i) => {
+            const b = bgData[i % bgData.length];
+            if (b && b.name) g.backdrop = b.name;
+            if (b && b.hex && b.hex.centerColor && b.hex.edgeColor) {
+              g.bg1 = "#" + b.hex.centerColor.toString(16).padStart(6, "0");
+              g.bg2 = "#" + b.hex.edgeColor.toString(16).padStart(6, "0");
+            }
+          });
+        }
+        render();
+        toast("تم تحديث القائمة بنجاح!", "ok");
+      } catch {
+        toast("تعذر الوصول المباشر في هذه المعاينة — البيانات المدمجة جاهزة.", "warn");
+      }
+    }
+
+    // ================= EVENTS =================
+    document.getElementById("btnViewMarket").addEventListener("click", () => { state.view = "market"; render(); });
+    document.getElementById("btnViewRentals").addEventListener("click", () => { state.view = "rentals"; render(); });
+
+    document.querySelectorAll(".cat-pill").forEach(b => {
+      b.addEventListener("click", () => { state.tab = b.dataset.tab; render(); });
+    });
+    document.querySelectorAll(".my-subtab").forEach(b => {
+      b.addEventListener("click", () => { state.mySub = b.dataset.sub; renderMyRentals(); });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; render(); });
+    document.getElementById("collectionSelect").addEventListener("change", e => { state.collection = e.target.value; render(); });
+    document.getElementById("priceFilterSelect").addEventListener("change", e => { state.priceFilter = e.target.value; render(); });
+    document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; render(); });
+    document.getElementById("btnSyncLive").addEventListener("click", syncChangesTg);
+
+    document.getElementById("btnDayMinus").addEventListener("click", () => setModalDays(activeDays - 1));
+    document.getElementById("btnDayPlus").addEventListener("click", () => setModalDays(activeDays + 1));
+    document.getElementById("mDayInput").addEventListener("input", e => setModalDays(Number(e.target.value)));
+    document.getElementById("btnConfirmRent").addEventListener("click", doRent);
+
+    document.getElementById("btnConfirmDisplay").addEventListener("click", () => {
+      const r = state.rentals.find(x => x.rentId === displayTargetRentId);
+      if (r) {
+        r.displayed = true;
+        save();
+        document.getElementById("displayModal").classList.add("hidden");
+        renderMyRentals();
+        toast(`ستظهر ${r.name} الآن على صفحتك (${state.username}).`, "ok");
+      }
+    });
+
+    document.getElementById("btnCopyOauthLink").addEventListener("click", () => {
+      const txt = document.getElementById("oauthLinkBox").textContent.trim();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      else {
+        const t = document.createElement("textarea");
+        t.value = txt; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); } catch {}
+        t.remove();
+      }
+      toast("تم نسخ رابط ربط تيليجرام.", "ok");
+    });
+    document.getElementById("btnOpenTelegramAuth").addEventListener("click", () => {
+      state.fragConnected = true;
+      save();
+      applyPrefs();
+      toast("تم تفعيل جلسة Fragment للحساب (محاكاة).", "ok");
+    });
+
+    document.getElementById("btnOpenTopup").addEventListener("click", () => document.getElementById("topupModal").classList.remove("hidden"));
+    document.querySelectorAll(".topup-amt").forEach(b => b.addEventListener("click", () => document.getElementById("topupInput").value = b.dataset.amt));
+    document.getElementById("btnDoTopup").addEventListener("click", () => {
+      const amt = parseFloat(document.getElementById("topupInput").value);
+      if (!amt || amt <= 0) return toast("أدخل مبلغاً صحيحاً.", "err");
+      state.balanceUsd = Number((state.balanceUsd + amt).toFixed(4));
+      save(); applyPrefs();
+      document.getElementById("topupModal").classList.add("hidden");
+      toast(`تم شحن ${fmt(amt)} بنجاح.`, "ok");
+    });
+
+    document.getElementById("btnOpenSettings").addEventListener("click", () => {
+      document.getElementById("backendInput").value = state.backendUrl;
+      document.querySelectorAll(".set-curr").forEach(b => b.style.borderColor = b.dataset.curr === state.currency ? "#38bdf8" : "");
+      document.querySelectorAll(".set-theme").forEach(b => b.style.borderColor = b.dataset.th === state.theme ? "#38bdf8" : "");
+      document.querySelectorAll(".set-qual").forEach(b => b.style.borderColor = b.dataset.q === state.quality ? "#38bdf8" : "");
+      document.getElementById("settingsModal").classList.remove("hidden");
+    });
+    document.querySelectorAll(".set-curr").forEach(b => b.addEventListener("click", () => { state.currency = b.dataset.curr; document.querySelectorAll(".set-curr").forEach(x => x.style.borderColor = x === b ? "#38bdf8" : ""); }));
+    document.querySelectorAll(".set-theme").forEach(b => b.addEventListener("click", () => { state.theme = b.dataset.th; applyPrefs(); document.querySelectorAll(".set-theme").forEach(x => x.style.borderColor = x === b ? "#38bdf8" : ""); }));
+    document.querySelectorAll(".set-qual").forEach(b => b.addEventListener("click", () => { state.quality = b.dataset.q; applyPrefs(); document.querySelectorAll(".set-qual").forEach(x => x.style.borderColor = x === b ? "#38bdf8" : ""); }));
+    document.getElementById("btnSaveSettings").addEventListener("click", () => {
+      state.backendUrl = document.getElementById("backendInput").value.trim();
+      save(); render();
+      document.getElementById("settingsModal").classList.add("hidden");
+      toast("تم حفظ الإعدادات.", "ok");
+    });
+
+    document.getElementById("btnOpenProfile").addEventListener("click", () => {
+      document.getElementById("usernameInput").value = state.username;
+      document.getElementById("profileModal").classList.remove("hidden");
+    });
+    document.getElementById("btnToggleFrag").addEventListener("click", () => { state.fragConnected = !state.fragConnected; save(); applyPrefs(); toast(state.fragConnected ? "Fragment متصل" : "Fragment غير متصل", "info"); });
+    document.getElementById("btnSaveProfile").addEventListener("click", () => {
+      const v = document.getElementById("usernameInput").value.trim();
+      if (v) state.username = v.startsWith("@") ? v : "@" + v;
+      save(); applyPrefs();
+      document.getElementById("profileModal").classList.add("hidden");
+    });
+
+    document.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.close).classList.add("hidden")));
+    document.querySelectorAll(".modal-bg").forEach(bg => bg.addEventListener("click", e => { if (e.target === bg) bg.classList.add("hidden"); }));
+
+    let oauthSeconds = 900;
+    let oauthInterval = null;
+    function openOauthModal() {
+      const token = Math.random().toString(36).slice(2, 16) + Math.random().toString(36).slice(2, 10);
+      const url = `https://t.me/oauth?startapp=${token}`;
+      document.getElementById("modalOauthUrl").textContent = url;
+      document.getElementById("oauthLinkBox").textContent = url;
+      oauthSeconds = 900;
+      if (oauthInterval) clearInterval(oauthInterval);
+      oauthInterval = setInterval(() => {
+        oauthSeconds = Math.max(0, oauthSeconds - 1);
+        const m = String(Math.floor(oauthSeconds / 60)).padStart(2, "0");
+        const sc = String(oauthSeconds % 60).padStart(2, "0");
+        document.getElementById("oauthExpiryTimer").textContent = `${m}:${sc}`;
+      }, 1000);
+      document.getElementById("oauthModal").classList.remove("hidden");
+    }
+
+    document.getElementById("btnOpenFragLoginStep").addEventListener("click", () => {
+      document.getElementById("oauthModal").classList.add("hidden");
+      document.getElementById("fragLoginModal").classList.remove("hidden");
+    });
+    document.getElementById("btnCopyModalOauth").addEventListener("click", () => {
+      const txt = document.getElementById("modalOauthUrl").textContent.trim();
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      toast("تم نسخ رابط ربط تيليجرام.", "ok");
+    });
+    document.getElementById("btnConfirmFragLogin").addEventListener("click", () => {
+      state.fragConnected = true;
+      save();
+      applyPrefs();
+      document.getElementById("fragLoginModal").classList.add("hidden");
+      toast("نجح تسجيل الدخول إلى fragment.com — يمكنك الآن عرض هديتك على تيليجرام!", "ok");
+    });
+
+    // Replace direct button handler with interactive Fragment login flow
+    document.getElementById("btnOpenTelegramAuth").addEventListener("click", () => {
+      openOauthModal();
+    });
+
+    // Auto-read Telegram user when hosted as a Telegram Bot Mini App
+    if (window.Telegram && window.Telegram.WebApp) {
+      try {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+        const tgUser = window.Telegram.WebApp.initDataUnsafe && window.Telegram.WebApp.initDataUnsafe.user;
+        if (tgUser && tgUser.username) {
+          state.username = "@" + tgUser.username;
+        } else if (tgUser && tgUser.first_name) {
+          state.username = tgUser.first_name;
+        }
+      } catch {}
+    }
+
+    populateCollections();
+    render();
+  </script>
+</body>
+</html>
